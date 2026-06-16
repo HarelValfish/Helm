@@ -1,0 +1,7 @@
+containers:
+  - name: nginx
+    image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+    {{- if .Values.service.enabled }}
+    ports:
+      - containerPort: {{ .Values.containerPort }}
+    {{- end }}

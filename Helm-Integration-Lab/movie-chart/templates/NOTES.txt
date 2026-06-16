@@ -1,0 +1,14 @@
+1. Port-forward to reach the API:
+
+   kubectl port-forward svc/{{ include "movie-chart.fullname" . }} 8080:{{ .Values.service.port }}
+
+   Then: curl http://localhost:8080/health
+
+{{- if .Values.mongodb.enabled }}
+2. MongoDB is running in-cluster as StatefulSet "{{ .Release.Name }}-mongodb".
+   To inspect data:
+
+   kubectl exec {{ .Release.Name }}-mongodb-0 -- mongosh movies --quiet --eval "db.movies.countDocuments()"
+{{- else }}
+2. MongoDB is external. Make sure the MONGO_URI in your secret points at a reachable instance.
+{{- end }}
